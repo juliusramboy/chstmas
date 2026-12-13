@@ -1,0 +1,40 @@
+:root {
+  --bg-top: #dfd4c8;
+  --bg-bottom: #c6b6a6;
+  --lavender-card: #aba0e4;
+  --lavender-card-dark: #9083d4;
+  --lavender-card-light: #bdb4ec;
+  --paper-cream: #fcfaf4;
+  --paper-warm: #f6f1e6;
+  --gold-marker: #c5ae5a;
+  --ink-purple: #483c8b;
+  --ink-muted: #6c61a5;
+  --red-marker: #dc372f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 50% 35%, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  color: #3a315e;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
