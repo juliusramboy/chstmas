@@ -24,7 +24,7 @@ const DEFAULT_DATA = {
   coverSubtitle: 'A Custom Christmas Card',
   salutation: 'To My Genelle,',
   message:
-    'Hello mahal, I guess you found the QR and you\'re wondering kung para saan, \'no? HAHHAHAH\n\nI hope this gift puts a smile on your beautiful face. I picked it because I believe in the saying that beautiful things look even better on a beautiful person. I think this bag is pretty, and I know it will suit you well.\n\nSana magustuhan mo, love. And remember that you are always beautiful.',
+    'Hello mahal, I guess you found the QR and you\'re wondering kung para saan, \'no? HAHHAHAH\n\nI hope this gift puts a smile on your beautiful face. I picked a bag as my first gift to you because I believe in the saying that beautiful things look even better on a beautiful person. And I think this bag will look even prettier with you wearing it.\n\nSana magustuhan mo, love. And remember that you are always beautiful.',
   signoffLabel: 'From your cute manliligaw,',
   sender: 'Lorenzo',
 }
