@@ -1,7 +1,7 @@
 import React from 'react'
 import { GoldBorderHalf } from './GoldBorderHalf'
 
-export function FrontCoverArt({ recipient, coverSubtitle, isUnlocked, isUntying }) {
+export function FrontCoverArt({ coverSubtitle, isUnlocked, isUntying }) {
   const ribbonStateClass = isUntying
     ? 'is-untying'
     : isUnlocked
@@ -41,20 +41,6 @@ export function FrontCoverArt({ recipient, coverSubtitle, isUnlocked, isUntying 
 
       <div>
         <h1 className="front-cover-title">Merry Christmas</h1>
-        <div className="front-cover-recipient">
-          {recipient ? `For ${recipient}` : 'For You'}
-        </div>
-      </div>
-
-      <div className="open-prompt">
-        <span>
-          {isUntying
-            ? 'Untying ribbon...'
-            : isUnlocked
-              ? 'Tap to open'
-              : '🔒 Tap to unlock'}
-        </span>
-        {isUnlocked && !isUntying && <span aria-hidden="true">→</span>}
       </div>
 
       {/* Cute red ribbon bow clasp symbolizing the lock on the opening edge */}

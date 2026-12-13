@@ -267,7 +267,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 13% 10% 12%;
+  padding: 16% 10% 18%;
   box-shadow:
     inset 0 0 24px rgba(190, 175, 145, 0.15),
     0 1px 4px rgba(58, 43, 88, 0.1);
@@ -604,10 +604,10 @@
 
 .letter-sheet-outer {
   position: relative;
-  width: min(540px, 95vw);
-  max-height: 88dvh;
+  width: min(560px, 95vw);
+  max-height: 90dvh;
   background: linear-gradient(145deg, var(--lavender-card-light), var(--lavender-card));
-  padding: 14px;
+  padding: 12px;
   border-radius: 14px;
   box-shadow: 0 24px 60px rgba(34, 24, 58, 0.35);
   display: flex;
@@ -658,7 +658,7 @@
   flex-direction: column;
   overflow: hidden;
   /* Keep all scrollable content strictly inside the inward gold border loops */
-  padding: 54px 15.5% 50px;
+  padding: 50px 14.5% 48px;
 }
 
 .letter-border-svg {
@@ -676,6 +676,12 @@
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: 4px 2px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.letter-sheet-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .letter-close-btn {
@@ -1054,7 +1060,7 @@
   }
 
   .front-cover-inner {
-    padding: 12% 9% 11%;
+    padding: 16% 9% 17%;
   }
 
   .front-cover-emblem {
@@ -1081,12 +1087,12 @@
   }
 
   .letter-sheet-outer {
-    padding: 10px;
-    max-height: 86dvh;
+    padding: 9px;
+    max-height: 89dvh;
   }
 
   .letter-sheet-frame {
-    padding: 48px 15.5% 46px;
+    padding: 46px 14.5% 44px;
   }
 
   .letter-sheet-scroll {

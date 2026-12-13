@@ -21,10 +21,10 @@ function readStoredUnlocked() {
 
 const DEFAULT_DATA = {
   recipient: 'Genelle',
-  coverSubtitle: 'A Christmas Letter',
+  coverSubtitle: 'A Custom Christmas Card',
   salutation: 'To My Genelle,',
   message:
-    'Hello mahal, I guess you found the QR code and you\'re wondering kung para saan, \'no? HAHHAHAH\n\nI hope my gift puts a smile on your face. I picked it because I believe in this saying: "Beautiful things make you even more special." And I think that bag is beautiful, just like you. I hope it suits you well.\n\nSana magustuhan mo, love. And remember that you are always beautiful.',
+    'Hello mahal, I guess you found the QR and you\'re wondering kung para saan, \'no? HAHHAHAH\n\nI hope this gift puts a smile on your beautiful face. I picked it because I believe in the saying that beautiful things look even better on a beautiful person. I think this bag is pretty, and I know it will suit you well.\n\nSana magustuhan mo, love. And remember that you are always beautiful.',
   signoffLabel: 'From your cute manliligaw,',
   sender: 'Lorenzo',
 }
@@ -342,7 +342,6 @@ export default function App() {
             <div className="card-cover-leaf">
               <div className="card-face card-front-cover">
                 <FrontCoverArt
-                  recipient={letterData.recipient}
                   coverSubtitle={letterData.coverSubtitle}
                   isUnlocked={isUnlocked}
                   isUntying={isUntying}
@@ -361,9 +360,7 @@ export default function App() {
 
         <p className="hint-caption">
           {isOpen
-            ? gyroActive
-              ? 'Tilt your phone & tap the Christmas tree to read your letter ✨'
-              : 'Tap the Christmas tree to read your letter ✨'
+            ? "Tap the Christmas tree to see what's gonna happen"
             : isUnlocked
               ? 'Tap or swipe left on the card to open it.'
               : 'Tap the red ribbon or card to unlock.'}
