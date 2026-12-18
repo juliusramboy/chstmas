@@ -24,7 +24,7 @@ const DEFAULT_DATA = {
   coverSubtitle: 'A Custom Christmas Card',
   salutation: 'To My Genelle,',
   message:
-    'Hello mahal, I guess you found the QR and you\'re wondering kung para saan, \'no? HAHHAHAH\n\nI hope this gift puts a smile on your beautiful face. I picked a bag as my first gift to you because I believe in this saying na beautiful things look even better on a beautiful person. And I think this bag will look even prettier with you wearing it.\n\nAnd kung hinahanap mo yung coin purse and matcha powder na sinabi ko sa\'yo nung una, I didn\'t buy them kasi gusto kong kasama ka pag bumili ako. I want to see your smile habang magkasama nating binibili yung mga gusto natin. And para may i-look forward ka sa meet natin.\n\nSana magustuhan mo, love. And remember that you are always beautiful.',
+    'Hello mahal, I guess you found the QR and you\'re wondering kung para saan, \'no? HAHHAHAH\n\nI hope this gift puts a smile on your beautiful face. I picked a bag as my first gift to you because I believe in this saying na beautiful things look even better on a beautiful person. And I think this bag will look even prettier with you wearing it.\n\nAnd kung hinahanap mo yung coin purse and matcha powder na sinabi ko sa\'yo nung una, Hindi ko sila sinama kasi gusto kong kasama ka pag bumili ako. I want to see your smile habang magkasama nating binibili yung mga gusto natin. And para may i-look forward ka sa meet natin.\n\nSana magustuhan mo, love. And remember that you are always beautiful.',
   signoffLabel: 'From your cute manliligaw,',
   sender: 'Lorenzo',
 }
