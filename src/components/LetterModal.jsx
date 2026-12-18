@@ -188,9 +188,9 @@ export function LetterModal({
 
   const flipCardStyle = isDragging
     ? {
-        transform: `rotateY(${flipAngle}deg) scale(${1 - midLift})`,
-        transition: 'none',
-      }
+      transform: `rotateY(${flipAngle}deg) scale(${1 - midLift})`,
+      transition: 'none',
+    }
     : undefined
 
   const stopProp = (e) => e.stopPropagation()
@@ -330,8 +330,8 @@ export function LetterModal({
           </div>
           <p className="letter-flip-hint-text">
             {currentPage === 0
-              ? 'Tap the card to flip ✨'
-              : 'Tap the card to flip back ✨'}
+              ? 'Tap the card to flip'
+              : 'Tap the card to flip back'}
           </p>
         </div>
       </div>
