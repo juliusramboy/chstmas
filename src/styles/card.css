@@ -925,65 +925,62 @@
   gap: 14px;
 }
 
-.unlock-input-wrap {
-  position: relative;
-  width: 100%;
-  display: flex;
-  align-items: center;
+.unlock-file-input {
+  display: none;
 }
 
-.unlock-input {
+.unlock-qr-dropzone {
   width: 100%;
-  border: none;
-  border-bottom: 2px solid rgba(165, 152, 227, 0.65);
-  border-radius: 10px 10px 4px 4px;
-  padding: 10px 40px 8px;
-  font-family: 'Patrick Hand', cursive;
-  font-size: 21px;
-  letter-spacing: 0.03em;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.72);
-  color: #3f3378;
-  outline: none;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-.unlock-eye-btn {
-  position: absolute;
-  right: 8px;
-  width: 30px;
-  height: 30px;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  color: rgba(73, 61, 140, 0.68);
+  min-height: 136px;
+  padding: 16px 14px;
+  border-radius: 14px;
+  border: 2px dashed rgba(145, 130, 214, 0.72);
+  background: rgba(255, 255, 255, 0.76);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   cursor: pointer;
-  padding: 0;
-  transition: color 0.18s ease, background 0.18s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease;
 }
 
-.unlock-eye-btn:hover {
-  color: var(--ink-purple);
-  background: rgba(171, 160, 228, 0.18);
-}
-
-.unlock-input::placeholder {
-  color: rgba(108, 97, 165, 0.52);
-  font-family: 'Quicksand', sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.unlock-input:focus {
-  border-bottom-color: var(--ink-purple);
+.unlock-qr-dropzone:hover:not(:disabled) {
+  border-color: var(--ink-purple);
   background: #ffffff;
+  transform: translateY(-1px);
 }
 
-.unlock-input.has-error {
-  border-bottom-color: var(--red-marker);
+.unlock-qr-dropzone:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.unlock-qr-dropzone.has-error {
+  border-color: var(--red-marker);
+}
+
+.unlock-qr-dropzone:disabled,
+.unlock-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.unlock-qr-preview {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(58, 43, 88, 0.14);
+}
+
+.unlock-qr-label {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 17px;
+  color: #483c8b;
+  text-align: center;
+  line-height: 1.25;
 }
 
 .unlock-error {

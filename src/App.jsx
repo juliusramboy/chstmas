@@ -7,8 +7,8 @@ import { FrontCoverArt } from './components/FrontCoverArt'
 import { LetterModal } from './components/LetterModal'
 import { UnlockModal } from './components/UnlockModal'
 
-// Password answer(s) (case-insensitive)
-const DEFAULT_ANSWERS = ['mahal']
+// Dedicated QR key payload (case-insensitive)
+const DEFAULT_ANSWERS = ['chstmas-key::mahal']
 const UNLOCK_STORAGE_KEY = 'christmas_card_unlocked_v1'
 
 function readStoredUnlocked() {
