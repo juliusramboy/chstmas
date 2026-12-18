@@ -108,11 +108,6 @@
   perspective-origin: 50% 45%;
   --page-w: min(420px, 45vw, 58vh);
   --page-h: calc(var(--page-w) * 1.38);
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.card-stage.is-reading-letter {
-  transform: scale(1.08);
 }
 
 .card-tilt-wrapper {
@@ -516,7 +511,7 @@
   display: block;
   pointer-events: none;
   transform-style: preserve-3d;
-  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card-assembly.is-open .tree-interactive > * {
@@ -524,8 +519,9 @@
   cursor: pointer;
 }
 
-.card-assembly.is-open .popup-tree-anchor:hover .tree-layer {
-  filter: drop-shadow(0 6px 14px rgba(105, 76, 196, 0.24));
+.card-assembly.is-open .popup-tree-anchor:active {
+  transform: translateX(-50%) rotateX(-4deg) translateZ(2px) scale(0.97);
+  transition: transform 0.14s ease-out;
 }
 
 /* Staggered Z-depth for real 3D paper-cut pop-up tiers */
@@ -568,13 +564,12 @@
   line-height: 1.4;
 }
 
-/* ===== Unfolding Christmas Letter Sheet Overlay (Zoom In / Zoom Out) ===== */
+/* ===== Unfolding Christmas Letter Sheet Overlay (Smooth GPU Zoom + 2-Page Swipe) ===== */
 .letter-backdrop {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(45, 34, 66, 0.46);
-  backdrop-filter: blur(5px);
+  background: rgba(38, 28, 58, 0.56);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -582,14 +577,26 @@
     calc(14px + env(safe-area-inset-top, 0px))
     14px
     calc(14px + env(safe-area-inset-bottom, 0px));
+  opacity: 0;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .letter-backdrop {
+    background: rgba(45, 34, 66, 0.46);
+    backdrop-filter: blur(4px);
+  }
+}
+
+.letter-backdrop.is-visible {
+  opacity: 1;
+}
+
+/* Keep UnlockModal's existing is-opening class working smoothly */
 .letter-backdrop.is-opening {
-  animation: fadeIn 0.28s ease forwards;
-}
-
-.letter-backdrop.is-closing {
-  animation: fadeOut 0.28s ease forwards;
+  opacity: 1;
+  animation: fadeIn 0.24s ease forwards;
 }
 
 @keyframes fadeIn {
@@ -597,68 +604,77 @@
   to { opacity: 1; }
 }
 
-@keyframes fadeOut {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-
 .letter-sheet-outer {
   position: relative;
-  width: min(560px, 95vw);
-  max-height: 90dvh;
-  background: linear-gradient(145deg, var(--lavender-card-light), var(--lavender-card));
-  padding: 12px;
-  border-radius: 14px;
-  box-shadow: 0 24px 60px rgba(34, 24, 58, 0.35);
   display: flex;
+  align-items: center;
+  justify-content: center;
   transform-origin: center center;
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.86);
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.26s ease-out;
+  will-change: transform, opacity;
 }
 
-.letter-sheet-outer.is-opening {
-  animation: letterZoomIn 0.38s cubic-bezier(0.22, 1.15, 0.36, 1) forwards;
-}
-
-.letter-sheet-outer.is-closing {
-  animation: letterZoomOut 0.28s cubic-bezier(0.4, 0, 1, 1) forwards;
+.letter-sheet-outer.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 @keyframes letterZoomIn {
   0% {
     opacity: 0;
-    transform: scale(0.32);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.03);
+    transform: translate3d(0, 18px, 0) scale(0.84);
   }
   100% {
     opacity: 1;
-    transform: scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
-@keyframes letterZoomOut {
-  0% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.35);
-  }
+.letter-flipbook-mount {
+  position: relative;
+  user-select: none;
+  touch-action: pan-y;
+  filter: drop-shadow(0 22px 44px rgba(34, 24, 58, 0.34));
+}
+
+.letter-flipbook-mount .stf__parent,
+.letter-flipbook-mount .stf__wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.letter-flipbook-page {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.letter-flip-face {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  background: linear-gradient(145deg, var(--lavender-card-light), var(--lavender-card));
+  padding: 11px;
+  border-radius: 16px;
 }
 
 .letter-sheet-frame {
   position: relative;
   width: 100%;
+  height: 100%;
   background: var(--paper-cream);
-  border-radius: 8px;
+  border-radius: 10px;
   box-shadow: inset 0 0 30px rgba(190, 175, 145, 0.18);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  /* Keep all scrollable content strictly inside the inward gold border loops */
-  padding: 50px 14.5% 48px;
+  /* Keep all page content strictly inside the inward gold border loops */
+  padding: 46px 14% 34px;
 }
 
 .letter-border-svg {
@@ -684,10 +700,98 @@
   display: none;
 }
 
+.letter-page-two-scroll {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 230px;
+}
+
+.letter-page-two-doodle {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+  opacity: 0.92;
+}
+
+.letter-body-page2 {
+  text-align: left;
+  margin-top: 4px;
+  margin-bottom: 24px;
+}
+
+.letter-pager {
+  position: relative;
+  z-index: 3;
+  margin-top: 12px;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.letter-pager-nav {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(72, 60, 139, 0.16);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-purple);
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 0 2px;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.letter-pager-nav.is-muted {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.letter-pager-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.letter-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(126, 108, 198, 0.3);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease;
+}
+
+.letter-dot.is-active {
+  width: 20px;
+  background: var(--ink-purple);
+}
+
+.letter-pager-hint {
+  border: none;
+  background: rgba(171, 160, 228, 0.2);
+  color: var(--ink-purple);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.letter-pager-hint:active {
+  transform: scale(0.95);
+}
+
 .letter-close-btn {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 20px;
+  right: 20px;
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -700,7 +804,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 4;
+  z-index: 30;
   box-shadow: 0 3px 10px rgba(45, 34, 66, 0.12);
 }
 
@@ -1086,37 +1190,36 @@
     margin-top: 62px;
   }
 
-  .letter-sheet-outer {
+  .letter-flip-face {
     padding: 9px;
-    max-height: 89dvh;
   }
 
   .letter-sheet-frame {
-    padding: 46px 14.5% 44px;
-  }
-
-  .letter-sheet-scroll {
-    padding: 2px 2px;
+    padding: 42px 14% 30px;
   }
 
   .letter-close-btn {
-    top: 10px;
-    right: 10px;
+    top: 16px;
+    right: 16px;
     width: 32px;
     height: 32px;
   }
 
+  .letter-page-two-scroll {
+    min-height: 170px;
+  }
+
   .letter-salutation {
-    font-size: 26px;
+    font-size: 25px;
   }
 
   .letter-body {
-    font-size: 17px;
-    line-height: 1.52;
+    font-size: 16px;
+    line-height: 1.48;
   }
 
   .letter-signoff {
-    font-size: 23px;
+    font-size: 22px;
   }
 
   .letter-footer-actions .pill-btn {
